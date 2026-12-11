@@ -7,17 +7,16 @@
 // Everything here is invented. Don't deploy with public/data/ in place: a new install imports it
 // into its database on the first start, and you'd be budgeting a household that doesn't exist.
 // Delete it when you're done (rm -r public/data .wrangler).
+//
+// The tests (scripts/check.mjs) use the same household on a fixed date: demoFiles("2026-10-30").
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const out = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data");
-mkdirSync(out, { recursive: true });
-
+// The seven files, as text, for a household whose "today" is the given date (YYYY-MM-DD).
+export function demoFiles(easternToday) {
 const iso = (d) => d.toISOString().slice(0, 10);
-// The app keeps US Eastern time, so "today" is the date there.
-const easternToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 const day = (n) => { const d = new Date(easternToday + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d; };
 const today = iso(day(0));
 const lastFriday = (() => { let n = 0; while (day(n).getUTCDay() !== 5) n--; return n; })();
@@ -49,13 +48,13 @@ const profile = {
 // ---- Debts (apr is a fraction: 0.2499 is 24.99%) -----------------------------------------------
 const debts = [
   {
-    id: "visa", name: "Example Visa", lender: "Example Bank", type: "card",
+    id: "visa", name: "Rewards Visa", lender: "Sample Bank", type: "card",
     balance: 3420.18, balanceAsOf: today, start: { balance: 4100, date: iso(day(-90)) },
     apr: 0.2499, aprSource: "actual", payment: 135, minimum: 95, limit: 6000,
     dueDay: 18, statementDay: 22, paidFrom: "checking", autopay: true, notes: ""
   },
   {
-    id: "store-card", name: "Store card", lender: "Example Retail Credit", type: "card",
+    id: "store-card", name: "Store card", lender: "Retail Credit Co", type: "card",
     balance: 1180, balanceAsOf: today, start: { balance: 1460, date: iso(day(-90)) },
     apr: 0.2774, aprSource: "actual", payment: 60, minimum: 40, limit: 2500,
     dueDay: 7, paidFrom: "checking", autopay: false,
@@ -63,7 +62,7 @@ const debts = [
     notes: "A 12-month no-interest purchase: pay it off before the deadline or the back interest is added."
   },
   {
-    id: "car", name: "Car loan", lender: "Example Auto Finance", type: "loan",
+    id: "car", name: "Car loan", lender: "Auto Lender", type: "loan",
     balance: 9850, balanceAsOf: today, start: { balance: 10600, date: iso(day(-90)) },
     apr: 0.069, aprSource: "actual", payment: 285, minimum: 285,
     dueDay: 25, paidFrom: "checking", autopay: true, notes: ""
@@ -83,8 +82,8 @@ const bills = [
 
 // ---- Subscriptions (a list to decide on; "Charged to" is a debt's name) -------------------------
 const subscriptions = [
-  { name: "Music streaming", amount: 11.99, often: "Monthly", day: "3", chargedTo: "Example Visa", decision: "Keep", notes: "" },
-  { name: "Video streaming", amount: 15.49, often: "Monthly", day: "21", chargedTo: "Example Visa", decision: "Cancel", notes: "Barely watched it last month." },
+  { name: "Music streaming", amount: 11.99, often: "Monthly", day: "3", chargedTo: "Rewards Visa", decision: "Keep", notes: "" },
+  { name: "Video streaming", amount: 15.49, often: "Monthly", day: "21", chargedTo: "Rewards Visa", decision: "Cancel", notes: "Barely watched it last month." },
   { name: "Cloud storage", amount: 29.99, often: "Yearly", day: "Mar 9", chargedTo: null, decision: "", notes: "" }
 ];
 
@@ -118,9 +117,9 @@ for (let m = -2; m <= 0; m++) {
   add(on(12), "EXAMPLE WIRELESS", -65, "Utilities");
   add(on(15), "EXAMPLE POWER CO", -months[ym(m - 1)].amount, "Utilities");
   add(on(20), "EXAMPLE INTERNET", -60, "Utilities");
-  add(on(18), "EXAMPLE BANK VISA AUTOPAY", -135, "Debt payment");
-  add(on(7), "EXAMPLE RETAIL CREDIT PAYMENT", -60, "Debt payment");
-  add(on(25), "EXAMPLE AUTO FINANCE LOAN PMT", -285, "Debt payment");
+  add(on(18), "SAMPLE BANK VISA AUTOPAY", -135, "Debt payment");
+  add(on(7), "RETAIL CREDIT CO PAYMENT", -60, "Debt payment");
+  add(on(25), "AUTO LENDER LOAN PMT", -285, "Debt payment");
 }
 tx.sort((a, b) => a[0].localeCompare(b[0]));
 const csv = (rows) => rows.map((r) => r.map((c) => (/[",]/.test(String(c)) ? `"${String(c).replace(/"/g, '""')}"` : c)).join(",")).join("\n") + "\n";
@@ -130,12 +129,23 @@ const transactions = csv([["date", "account", "description", "amount", "category
 const hist = [["date", "debt", "cash"]];
 for (let w = 12; w >= 1; w--) hist.push([iso(day(-7 * w)), (14450 + w * 75).toFixed(2), (3300 + (w % 3) * 110).toFixed(2)]);
 
-const write = (name, text) => writeFileSync(join(out, name), text);
-write("profile.json", JSON.stringify(profile, null, 2) + "\n");
-write("debts.json", JSON.stringify(debts, null, 2) + "\n");
-write("bills.json", JSON.stringify(bills, null, 2) + "\n");
-write("subscriptions.json", JSON.stringify(subscriptions, null, 2) + "\n");
-write("utilities.json", JSON.stringify(utilities, null, 2) + "\n");
-write("transactions.csv", transactions);
-write("history.csv", csv(hist));
-console.log(`Made-up household written to ${out}\nNext: npx wrangler dev --var DEV_AUTH:1, then open http://localhost:8787\nDelete public/data/ and .wrangler/ before you deploy.`);
+const json = (v) => JSON.stringify(v, null, 2) + "\n";
+return {
+  "profile.json": json(profile),
+  "debts.json": json(debts),
+  "bills.json": json(bills),
+  "subscriptions.json": json(subscriptions),
+  "utilities.json": json(utilities),
+  "transactions.csv": transactions,
+  "history.csv": csv(hist)
+};
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  // The app keeps US Eastern time, so "today" is the date there.
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+  const out = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data");
+  mkdirSync(out, { recursive: true });
+  for (const [name, text] of Object.entries(demoFiles(today))) writeFileSync(join(out, name), text);
+  console.log(`Made-up household written to ${out}\nNext: npx wrangler dev --var DEV_AUTH:1, then open http://localhost:8787\nDelete public/data/ and .wrangler/ before you deploy.`);
+}

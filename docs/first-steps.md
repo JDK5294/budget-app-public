@@ -47,9 +47,9 @@ Each payday, the plan pays the bills due before the next payday, sets aside the 
 
 | Name | Lender | Type | Owed | APR | Rate from | Monthly | Minimum | Due day |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Example Visa | Example Bank | Credit card | 3,420.18 | 24.99% | A statement | 135 | 95 | 18 |
-| Store card | Example Retail Credit | Credit card | 1,180.00 | 27.74% | A statement | 60 | 40 | 7 |
-| Car loan | Example Auto Finance | Loan | 9,850.00 | 6.9% | A statement | 285 | 285 | 25 |
+| Rewards Visa | Sample Bank | Credit card | 3,420.18 | 24.99% | A statement | 135 | 95 | 18 |
+| Store card | Retail Credit Co | Credit card | 1,180.00 | 27.74% | A statement | 60 | 40 | 7 |
+| Car loan | Auto Lender | Loan | 9,850.00 | 6.9% | A statement | 285 | 285 | 25 |
 
 - **Where the rate came from**: choose "A statement" only when you read it off a statement. "A guess" is fine until then.
 - **Statement closes on day**: for a card that won't link, so the app knows when to ask you for the new balance.
@@ -77,7 +77,7 @@ The balance you enter when you add a debt is its starting point for the "paid do
 
 ## 6. Subscriptions (More → Bills & subscriptions)
 
-A list for deciding what to keep. Example: "Video streaming, $15.49 monthly, charged to Example Visa, Decision: Cancel". The **Decision** column (Keep, Cancel, Move, Downgraded, Cancelled, Gone) is just for you.
+A list for deciding what to keep. Example: "Video streaming, $15.49 monthly, charged to Rewards Visa, Decision: Cancel". The **Decision** column (Keep, Cancel, Move, Downgraded, Cancelled, Gone) is just for you.
 
 Charges that come out of a linked account every month but aren't on your list show up under **Found from your bank**, and the plans already count them. Tap **Add as a bill** or **Not a bill**.
 

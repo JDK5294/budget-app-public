@@ -23,7 +23,7 @@ Everything is entered and edited in the app. Nothing needs editing in the code.
 - [Using it week to week](docs/using-the-app.md)
 - [Sharing with your household](docs/household.md)
 - [Notifications](docs/notifications.md)
-- [Keeping it running](docs/maintenance.md): updates, backups, troubleshooting
+- [Keeping it running](docs/maintenance.md): updates, backups, troubleshooting, changing the code (`npm run check`, [CLAUDE.md](CLAUDE.md))
 - [Examples](examples/): a made-up household to try it with, and example data updates
 
 ## Set it up

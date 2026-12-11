@@ -42,6 +42,16 @@ Opens the app at `http://localhost:8787` with a local, empty database. `DEV_AUTH
 
 The local database lives in `.wrangler/`. Delete that folder to start over.
 
+## Change the code
+
+Run the checks before every commit or deploy of a code change (Node.js 22.13 or newer):
+
+```sh
+npm run check
+```
+
+It runs the whole server against an in-memory database, with banks and passkeys faked, and the budget math on made-up households, and prints `all checks passed` or the first thing that broke. [`CLAUDE.md`](../CLAUDE.md) explains how the code is laid out and the rules for changing it; it's written for Claude, but it's a good map for anyone.
+
 ## Troubleshooting
 
 | What you see | What to do |

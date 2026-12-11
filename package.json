@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
+    "check": "node --no-warnings scripts/check.mjs",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {

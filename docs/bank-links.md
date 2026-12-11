@@ -43,7 +43,7 @@ npm run deploy
 1. Add the accounts and debts in the app first ([first-steps.md](first-steps.md)), so you have something to link them to.
 2. Open More → Linked cards & banks → **+ Link an account**. Use Safari rather than the Home Screen app: banks that sign you in on their own site come back to Safari.
 3. In Sandbox, pick any bank and sign in with Plaid's test login, `user_good` / `pass_good`.
-4. Each account the bank shares shows up with a **This is** menu. Pick the account or debt it is (example: the bank's "CREDIT CARD ··4321" is your "Example Visa").
+4. Each account the bank shares shows up with a **This is** menu. Pick the account or debt it is (example: the bank's "CREDIT CARD ··4321" is your "Rewards Visa").
 
 The first pull can take a minute. After that, the app checks every 15 minutes and whenever you open it. Each bank sends Plaid what's new a few times a day, so a purchase can take hours to show up.
 

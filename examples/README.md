@@ -18,7 +18,7 @@ The demo household:
 
 - One paycheck, $1,580 every Friday, into Everyday Checking (··1111). Savings (··2222) holds the emergency fund.
 - $350 a week spending money. Emergency fund: $3,000 goal, never below $1,000, at most $225 per payday.
-- Three debts: Example Visa (24.99%), a Store card with a deferred-interest promo (27.74%), and a Car loan (6.9%).
+- Three debts: Rewards Visa (24.99%), a Store card with a deferred-interest promo (27.74%), and a Car loan (6.9%).
 - Bills: rent, phone, internet, electric (from usage), water every 3 months, car insurance twice a year, and a birthday as an occasion.
 - Eight weeks of transactions and twelve weeks of history for the charts.
 

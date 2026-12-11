@@ -1,0 +1,34 @@
+name = "budget-app"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# To put the app on your own domain instead of *.workers.dev, uncomment these and set your hostname
+# (Cloudflare creates the DNS record).
+# routes = [{ pattern = "budget.example.com", custom_domain = true }]
+# workers_dev = false
+# preview_urls = false
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true   # every request goes through src/worker.js (sign-in for /api, security headers)
+
+# Checks every 15 minutes for a notification due then, and refreshes bank links.
+[triggers]
+crons = ["*/15 * * * *"]
+
+# The app's database (created on the first deploy).
+[[d1_databases]]
+binding = "DB"
+database_name = "budget"
+
+[[kv_namespaces]]
+binding = "PUSH"
+
+[vars]
+PLAID_ENV = "sandbox"   # "production" once Plaid approves your account
+# PLAID_REDIRECT_URI = "https://budget.example.com/"   # your app's address, also listed in Plaid's dashboard (some banks need it)
+# Optional, only if a Cloudflare Access login sits in front of the site:
+# ACCESS_TEAM_DOMAIN = "your-team.cloudflareaccess.com"
+# ACCESS_AUD = "the Access application's audience tag"
+# Secrets (set with `npx wrangler secret put NAME`, never here): SETUP_CODE, PLAID_CLIENT_ID, PLAID_SECRET.

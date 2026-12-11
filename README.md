@@ -15,9 +15,20 @@ Your data lives only in your own Cloudflare database. Nothing is sent anywhere e
 
 Everything is entered and edited in the app. Nothing needs editing in the code.
 
+## Guides
+
+- [Set up your own copy](docs/setup.md)
+- [First steps: fill in your budget](docs/first-steps.md)
+- [Link banks and cards](docs/bank-links.md)
+- [Using it week to week](docs/using-the-app.md)
+- [Sharing with your household](docs/household.md)
+- [Notifications](docs/notifications.md)
+- [Keeping it running](docs/maintenance.md): updates, backups, troubleshooting
+- [Examples](examples/): a made-up household to try it with, and example data updates
+
 ## Set it up
 
-You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and [Node.js](https://nodejs.org).
+You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and [Node.js](https://nodejs.org) 22 or newer.
 
 1. Download this repository, then in its folder run:
    ```
@@ -34,7 +45,7 @@ You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and [N
    ```
    Wrangler prints the app's address. To use your own domain instead, see the comments at the top of `wrangler.toml`.
 4. Open the address on your phone, enter the setup code and create your passkey. In Safari, use Share → Add to Home Screen to install the app.
-5. Under More, add your pay, accounts, bills and debts.
+5. Under More, add your pay, accounts, bills and debts. [First steps](docs/first-steps.md) walks through it.
 
 ## Bank links (optional)
 
@@ -50,10 +61,10 @@ Bank links go through [Plaid](https://plaid.com), using your own Plaid account.
 4. Some banks require a redirect address: set `PLAID_REDIRECT_URI` to your app's address and add the same address in Plaid's dashboard.
 5. Deploy again.
 
-Linked accounts refresh every 15 minutes and whenever the app is opened.
+Linked accounts refresh every 15 minutes and whenever the app is opened. More in [docs/bank-links.md](docs/bank-links.md).
 
 ## Notes
 
 - Dates and notification times are in US Eastern time.
 - Keys and secrets are only ever stored as Cloudflare secrets. Never put them in a file in this repository.
-- To try it on your computer, run `npx wrangler dev --var DEV_AUTH:1`. On localhost, that signs you in without a passkey.
+- To try it on your computer, run `npx wrangler dev --var DEV_AUTH:1`. On localhost, that signs you in without a passkey. `node examples/make-demo.mjs` first gives you a made-up household to look at.

@@ -6,4 +6,6 @@
 //   { id: 'unique-name',
 //     debts: { <debt id>: { balance, balanceAsOf, ...any other debt field } },
 //     accounts: { <account id>: { balance, asOf } } }
+//
+// examples/updates.example.js has one of every kind of entry.
 export default [];
